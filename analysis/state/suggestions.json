@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "sugg-001",
+    "trace_id": "support-0129",
+    "mode": "incomplete_response_with_tool_syntax",
+    "quote": "You have 20 recent orders.",
+    "note": "Candidate: very short response. Reviewed and rejected \u2014 this is a complete answer to a count question, not a malformed tool call.",
+    "decision": "rejected",
+    "reason": "Response is complete. The brevity is not a defect; the agent correctly summarised the list_my_orders result."
+  }
+]

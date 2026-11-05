@@ -109,3 +109,5 @@ Requirements that do not fit in the sections above, including tone and style gui
 - **RESP-3.** State when required information is missing or inconsistent, rather than inventing a value.
 - **RESP-4.** Explain refusals and escalations without revealing inaccessible order or user information.
 - **RESP-5.** Use direct and respectful language that explains the relevant decision.
+
+**RESP-6 (added after HW4 trace review).** When an order or product record has a documented data quality issue — such as a missing delivery date, chronologically impossible shipment/delivery dates, or a product/store mismatch — the agent must surface the anomaly explicitly rather than reporting the database result as if it were a normal business decision. The agent must not compute a return deadline, assert a timeline, or confirm product identity when the underlying record is known to be defective. The appropriate response is to acknowledge the data problem and escalate to a human.

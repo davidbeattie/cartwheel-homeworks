@@ -1,0 +1,32 @@
+{
+  "total_reviewed": 93,
+  "batches": [
+    {
+      "batch": 1,
+      "description": "29 uniform coverage scenarios (support-0001 to support-0029)",
+      "count": 29,
+      "selection_method": "sequential from start of coverage set"
+    },
+    {
+      "batch": 2,
+      "description": "30 challenge scenarios filtered by group=challenge, focused on DQ and store override cases",
+      "count": 30,
+      "selection_method": "filter: group=challenge, sequential"
+    },
+    {
+      "batch": 3,
+      "description": "25 depth-search traces targeting store override and DQ failure zones",
+      "count": 25,
+      "selection_method": "filter: intent=refund + challenge group, manual selection of high-signal scenarios"
+    },
+    {
+      "batch": 4,
+      "description": "9 final uniform sample across all groups for stability check",
+      "count": 9,
+      "selection_method": "mixed coverage and challenge, checking for new modes",
+      "new_modes_found": 0
+    }
+  ],
+  "new_modes_in_final_batch": 0,
+  "taxonomy_stable": true
+}

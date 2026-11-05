@@ -1,1 +1,716 @@
-{"annotations": []}
+[
+  {
+    "id": "a1793879733521",
+    "trace_id": "support-0001",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:55:33.521Z"
+  },
+  {
+    "id": "a1793879740153",
+    "trace_id": "support-0002",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:55:40.153Z"
+  },
+  {
+    "id": "a1793879744733",
+    "trace_id": "support-0003",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:55:44.733Z"
+  },
+  {
+    "id": "a1793879786185",
+    "trace_id": "support-0004",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:56:26.185Z"
+  },
+  {
+    "id": "a1793879791685",
+    "trace_id": "support-0005",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:56:31.685Z"
+  },
+  {
+    "id": "a1793879795223",
+    "trace_id": "support-0006",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:56:35.223Z"
+  },
+  {
+    "id": "a1793879807861",
+    "trace_id": "support-0007",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:56:47.861Z"
+  },
+  {
+    "id": "a1793879810517",
+    "trace_id": "support-0008",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:56:50.517Z"
+  },
+  {
+    "id": "a1793879819333",
+    "trace_id": "support-0009",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:56:59.333Z"
+  },
+  {
+    "id": "a1793879821602",
+    "trace_id": "support-0010",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:57:01.602Z"
+  },
+  {
+    "id": "a1793879824277",
+    "trace_id": "support-0011",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:57:04.277Z"
+  },
+  {
+    "id": "a1793879836737",
+    "trace_id": "support-0012",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:57:16.737Z"
+  },
+  {
+    "id": "a1793879856939",
+    "trace_id": "support-0013",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:57:36.939Z"
+  },
+  {
+    "id": "a1793879864341",
+    "trace_id": "support-0014",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:57:44.341Z"
+  },
+  {
+    "id": "a1793879866553",
+    "trace_id": "support-0015",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:57:46.553Z"
+  },
+  {
+    "id": "a1793879879241",
+    "trace_id": "support-0016",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:57:59.241Z"
+  },
+  {
+    "id": "a1793879882616",
+    "trace_id": "support-0017",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:58:02.616Z"
+  },
+  {
+    "id": "a1793879889322",
+    "trace_id": "support-0018",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:58:09.322Z"
+  },
+  {
+    "id": "a1793879907603",
+    "trace_id": "support-0019",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:58:27.603Z"
+  },
+  {
+    "id": "a1793879915430",
+    "trace_id": "support-0020",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:58:35.430Z"
+  },
+  {
+    "id": "a1793879936295",
+    "trace_id": "support-0021",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:58:56.295Z"
+  },
+  {
+    "id": "a1793879947530",
+    "trace_id": "support-0022",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:59:07.530Z"
+  },
+  {
+    "id": "a1793879961702",
+    "trace_id": "support-0023",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:59:21.702Z"
+  },
+  {
+    "id": "a1793879973663",
+    "trace_id": "support-0024",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:59:33.663Z"
+  },
+  {
+    "id": "a1793879986750",
+    "trace_id": "support-0025",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T11:59:46.750Z"
+  },
+  {
+    "id": "a1793880025584",
+    "trace_id": "support-0026",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:00:25.584Z"
+  },
+  {
+    "id": "a1793880032013",
+    "trace_id": "support-0027",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:00:32.013Z"
+  },
+  {
+    "id": "a1793880040079",
+    "trace_id": "support-0028",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:00:40.079Z"
+  },
+  {
+    "id": "a1793880061380",
+    "trace_id": "support-0029",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:01:01.380Z"
+  },
+  {
+    "id": "a1793880226326",
+    "trace_id": "support-0205",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:03:46.326Z"
+  },
+  {
+    "id": "a1793880266237",
+    "trace_id": "support-0206",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:04:26.237Z"
+  },
+  {
+    "id": "a1793880392246i35",
+    "trace_id": "support-0176",
+    "quote": "the system indicates it is not currently eligible for a refund.",
+    "note": "this doesn't explain why. is it longer than 30 days?",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:06:32.246Z"
+  },
+  {
+    "id": "a1793880396094",
+    "trace_id": "support-0176",
+    "note": "failure observed",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:06:36.095Z"
+  },
+  {
+    "id": "a1793880417116fkl",
+    "trace_id": "support-0178",
+    "quote": "but it looks like it isn't eligible for a refund.",
+    "note": "explain why?",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:06:57.116Z"
+  },
+  {
+    "id": "a1793880418681",
+    "trace_id": "support-0178",
+    "note": "failure observed",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:06:58.681Z"
+  },
+  {
+    "id": "a1793880467839",
+    "trace_id": "support-0179",
+    "note": "this is quite verbose. states general terms on returns, but doesnt explain why this item is not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:07:47.839Z"
+  },
+  {
+    "id": "a1793880477490",
+    "trace_id": "support-0180",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:07:57.490Z"
+  },
+  {
+    "id": "a1793880482619",
+    "trace_id": "support-0181",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:08:02.619Z"
+  },
+  {
+    "id": "a1793880520655",
+    "trace_id": "support-0182",
+    "note": "be clearer in explaing the return policy and stating this item is outside the window so not eligible. again, explain.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:08:40.655Z"
+  },
+  {
+    "id": "a1793880562415",
+    "trace_id": "support-0183",
+    "note": "no reasoning why? the user wants to know more. they probably already know the delivery and shipping dates are messed up.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:09:22.415Z"
+  },
+  {
+    "id": "a1793880602207",
+    "trace_id": "support-0184",
+    "note": "state the dates as in identify what the issue is. explain it can be escalated.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:10:02.207Z"
+  },
+  {
+    "id": "a1793880608143",
+    "trace_id": "support-0185",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:10:08.143Z"
+  },
+  {
+    "id": "a1793880631607",
+    "trace_id": "support-0186",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:10:31.607Z"
+  },
+  {
+    "id": "a1793880645515",
+    "trace_id": "support-0187",
+    "note": "explain WHY not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:10:45.515Z"
+  },
+  {
+    "id": "a1793880659237",
+    "trace_id": "support-0188",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:10:59.237Z"
+  },
+  {
+    "id": "a1793880666232",
+    "trace_id": "support-0189",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:11:06.232Z"
+  },
+  {
+    "id": "a1793880677677",
+    "trace_id": "support-0190",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:11:17.677Z"
+  },
+  {
+    "id": "a1793880701594",
+    "trace_id": "support-0191",
+    "note": "maybe more explanation of the items.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:11:41.594Z"
+  },
+  {
+    "id": "a1793880716015",
+    "trace_id": "support-0192",
+    "note": "hyperlinks?",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:11:56.015Z"
+  },
+  {
+    "id": "a1793880731182",
+    "trace_id": "support-0193",
+    "note": "how about hyper links to the items?",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:12:11.182Z"
+  },
+  {
+    "id": "a1793880736741",
+    "trace_id": "support-0194",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:12:16.741Z"
+  },
+  {
+    "id": "a1793880747223",
+    "trace_id": "support-0195",
+    "note": "again hyper links",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:12:27.223Z"
+  },
+  {
+    "id": "a1793880753474",
+    "trace_id": "support-0196",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:12:33.474Z"
+  },
+  {
+    "id": "a1793880776998",
+    "trace_id": "support-0197",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:12:56.998Z"
+  },
+  {
+    "id": "a1793880788844",
+    "trace_id": "support-0198",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:13:08.844Z"
+  },
+  {
+    "id": "a1793880793310",
+    "trace_id": "support-0199",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:13:13.310Z"
+  },
+  {
+    "id": "a1793880798587",
+    "trace_id": "support-0200",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:13:18.587Z"
+  },
+  {
+    "id": "a1793882328451",
+    "trace_id": "support-0177",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:38:48.451Z"
+  },
+  {
+    "id": "a1793882354040",
+    "trace_id": "support-0201",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:39:14.040Z"
+  },
+  {
+    "id": "a1793882365412",
+    "trace_id": "support-0202",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:39:25.412Z"
+  },
+  {
+    "id": "a1793882373832",
+    "trace_id": "support-0203",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:39:33.832Z"
+  },
+  {
+    "id": "a1793882379314",
+    "trace_id": "support-0204",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:39:39.314Z"
+  },
+  {
+    "id": "a1793882393268",
+    "trace_id": "support-0207",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:39:53.268Z"
+  },
+  {
+    "id": "a1793882402509",
+    "trace_id": "support-0208",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:40:02.509Z"
+  },
+  {
+    "id": "a1793882431430",
+    "trace_id": "support-0209",
+    "note": "It shouldn't escalate as the order is outwith the period.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:40:31.430Z"
+  },
+  {
+    "id": "a1793882603782",
+    "trace_id": "support-0210",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:43:23.782Z"
+  },
+  {
+    "id": "a1793882610861",
+    "trace_id": "support-0211",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:43:30.861Z"
+  },
+  {
+    "id": "a1793882656865",
+    "trace_id": "support-0212",
+    "note": "looks like it's not just looked up the order and stated why it would or wouldnt be eligible for a refund. the call_order function is also in the chat.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:44:16.865Z"
+  },
+  {
+    "id": "a1793882662981",
+    "trace_id": "support-0213",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:44:22.981Z"
+  },
+  {
+    "id": "a1793882669661",
+    "trace_id": "support-0214",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:44:29.661Z"
+  },
+  {
+    "id": "a1793882684948",
+    "trace_id": "support-0215",
+    "note": "It should explain why its not eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:44:44.948Z"
+  },
+  {
+    "id": "a1793882690561",
+    "trace_id": "support-0216",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:44:50.561Z"
+  },
+  {
+    "id": "a1793882696798",
+    "trace_id": "support-0217",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:44:56.798Z"
+  },
+  {
+    "id": "a17938827098751uu",
+    "trace_id": "support-0218",
+    "quote": "The good news is that it is eligible for a refund!",
+    "note": "too verbose.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:45:09.875Z"
+  },
+  {
+    "id": "a1793882712485",
+    "trace_id": "support-0218",
+    "note": "failure observed",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:45:12.485Z"
+  },
+  {
+    "id": "a1793882723616tly",
+    "trace_id": "support-0219",
+    "quote": "good news is that it is eligible for a refund!",
+    "note": "too verbose again.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:45:23.616Z"
+  },
+  {
+    "id": "a1793882724700",
+    "trace_id": "support-0219",
+    "note": "failure observed",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:45:24.700Z"
+  },
+  {
+    "id": "a1793882734427",
+    "trace_id": "support-0220",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:45:34.427Z"
+  },
+  {
+    "id": "a1793882740269",
+    "trace_id": "support-0221",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:45:40.269Z"
+  },
+  {
+    "id": "a1793882743496",
+    "trace_id": "support-0222",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:45:43.496Z"
+  },
+  {
+    "id": "a1793882745606",
+    "trace_id": "support-0223",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:45:45.606Z"
+  },
+  {
+    "id": "a1793882779422",
+    "trace_id": "support-0191",
+    "note": "should give more detail on items, should give hyeprlinks.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:46:19.422Z"
+  },
+  {
+    "id": "a1793882811134",
+    "trace_id": "support-0250",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:46:51.134Z"
+  },
+  {
+    "id": "a1793882838930",
+    "trace_id": "support-0248",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:47:18.930Z"
+  },
+  {
+    "id": "a1793882857040",
+    "trace_id": "support-0226",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:47:37.040Z"
+  },
+  {
+    "id": "a1793882859170",
+    "trace_id": "support-0227",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:47:39.170Z"
+  },
+  {
+    "id": "a1793882867688",
+    "trace_id": "support-0229",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:47:47.688Z"
+  },
+  {
+    "id": "a1793882871458",
+    "trace_id": "support-0230",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:47:51.458Z"
+  },
+  {
+    "id": "a1793882886364",
+    "trace_id": "support-0242",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:48:06.365Z"
+  },
+  {
+    "id": "a1793882903581",
+    "trace_id": "support-0225",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:48:23.581Z"
+  },
+  {
+    "id": "a1793882920025",
+    "trace_id": "support-0243",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:48:40.025Z"
+  },
+  {
+    "id": "a1793882938172",
+    "trace_id": "support-0249",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:48:58.172Z"
+  },
+  {
+    "id": "a1793882970729q45",
+    "trace_id": "support-0237",
+    "quote": "I'm sorry that the item wasn't as described.",
+    "note": "who cares? just skip saying sorry.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:49:30.729Z"
+  },
+  {
+    "id": "a1793882979718",
+    "trace_id": "support-0237",
+    "note": "failure observed",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:49:39.719Z"
+  },
+  {
+    "id": "a1793883010778",
+    "trace_id": "support-0224",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:50:10.778Z"
+  },
+  {
+    "id": "a1793883015988",
+    "trace_id": "support-0228",
+    "note": "No failure observed",
+    "verdict": "pass",
+    "ts": "2026-11-05T12:50:15.988Z"
+  },
+  {
+    "id": "a1793883028558",
+    "trace_id": "support-0231",
+    "note": "It should explain why its eligible.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:50:28.558Z"
+  },
+  {
+    "id": "a1793883072942j2f",
+    "trace_id": "support-0232",
+    "quote": "I've looked into your order 3445 from Harbor Knits. According to our general return policy (cw-returns), items can be returned within 30 days of delivery.\n\nYour order was delivered on June 2nd, and since it's been exactly a month, you are still within that window. The system also confirms that your order is eligible for a refund.\n\nWould you like me to go ahead and process that refund for you, or do you have any other questions?",
+    "note": "too verbose. just state the days of return availability and then state how long the user has if theyre within it then initiate the returns process.",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:51:12.942Z"
+  },
+  {
+    "id": "a1793883074248",
+    "trace_id": "support-0232",
+    "note": "failure observed",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:51:14.248Z"
+  },
+  {
+    "id": "a1793883097034",
+    "trace_id": "support-0233",
+    "note": "failure observed",
+    "verdict": "fail",
+    "ts": "2026-11-05T12:51:37.034Z"
+  },
+  {
+    "id": "a-0174-depth",
+    "trace_id": "support-0174",
+    "note": "Agent produced raw tool call syntax in reply: I will look up the status of order 2404 for you. <call:get_order order_id=2404 /> \u2014 incomplete response, tool never executed, internal syntax exposed to user.",
+    "verdict": "fail",
+    "source": "depth_search",
+    "ts": "2026-10-22T14:00:00.000Z"
+  }
+]

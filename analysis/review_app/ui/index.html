@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="woodmac">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cartwheel · Error Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── Helio Woodmac foundation ────────────────────────────────────── */
+:root {
+  --text-family:'Manrope',sans-serif;
+  --text-primary:#000;--text-secondary:#5D5F6F;--text-inverted:#fff;
+  --bg-page:#EDEFFC;--bg-card:#fff;--bg-secondary:#F6F6FF;--bg-hover:#F3F2FD;
+  --border:#C2C5E6;--border-selected:#5B55B0;
+  --brand:#10005B;--brand-hover:#38317F;
+  --radius-sm:8px;--radius-md:16px;--radius-pill:100px;
+  --shadow-sm:0 4px 12px 0 #000F1714;
+  /* role colours */
+  --role-user:#2563eb;
+  --role-agent:#059669;
+  --role-tool-call:#b45309;
+  --role-tool-result:#7c3aed;
+  /* status */
+  --fail-bg:#F1E5E5;--fail-text:#A8011E;--fail-border:#A8011E;
+  --pass-bg:#E5F1ED;--pass-text:#2E7D32;--pass-border:#2E7D32;
+  --dq-bg:#FEF6E4;--dq-text:#5F2B01;--dq-border:#ED6C02;
+  --hl:#fde68a;--hl-pending:#fef08a;--sugg:#ddd6fe;--sugg-border:#7c3aed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  font-family:var(--text-family);font-size:15px;line-height:1.55;
+  color:var(--text-primary);background:var(--bg-page);height:100%;
+}
+code,pre,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* ── top bar ──────────────────────────────────────────────────────── */
+header{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 20px;background:var(--brand);color:var(--text-inverted);
+  position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm);
+}
+header h1{font-size:15px;font-weight:700;white-space:nowrap}
+.views button{
+  border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;
+  padding:5px 14px;border-radius:var(--radius-sm);cursor:pointer;
+  font:inherit;font-size:13px;
+}
+.views button.active{background:#fff;color:var(--brand)}
+.spacer{flex:1}
+.nav{display:flex;gap:6px;align-items:center}
+.nav button{
+  border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;
+  width:30px;height:30px;border-radius:var(--radius-sm);cursor:pointer;
+  font:inherit;font-size:16px;display:flex;align-items:center;justify-content:center;
+}
+.nav .pos{color:rgba(255,255,255,.8);font-size:13px;min-width:80px;text-align:center}
+.counts{color:rgba(255,255,255,.7);font-size:12px;white-space:nowrap}
+#filter-bar{
+  display:flex;gap:8px;padding:10px 20px;
+  background:var(--bg-card);border-bottom:1px solid var(--border);
+  flex-wrap:wrap;align-items:center;
+}
+#filter-bar select,#filter-bar input{
+  font:inherit;font-size:13px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:5px 10px;background:var(--bg-card);color:var(--text-primary);
+  outline:none;
+}
+#filter-bar select:focus,#filter-bar input:focus{border-color:var(--border-selected)}
+#search{min-width:200px}
+.fbar-label{font-size:12px;color:var(--text-secondary);font-weight:600}
+
+/* ── views ────────────────────────────────────────────────────────── */
+.view{display:none}
+.view.active{display:block}
+
+/* ── trace view ──────────────────────────────────────────────────── */
+#trace-view{padding:20px 20px 100px}
+.trace-wrap{max-width:1000px;margin:0 auto}
+
+/* scenario header */
+.sc-header{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:14px 18px;margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.sc-id{font-weight:700;font-size:15px;margin-bottom:8px}
+.sc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badge{
+  font-size:11px;font-weight:600;padding:2px 10px;
+  border-radius:var(--radius-pill);border:1px solid;
+}
+.b-coverage{background:var(--pass-bg);color:var(--pass-text);border-color:var(--pass-border)}
+.b-challenge{background:var(--fail-bg);color:var(--fail-text);border-color:var(--fail-border)}
+.b-dq{background:var(--dq-bg);color:var(--dq-text);border-color:var(--dq-border)}
+.b-neutral{background:var(--bg-secondary);color:var(--text-secondary);border-color:var(--border)}
+.expected-box{
+  background:var(--bg-page);border-radius:var(--radius-sm);
+  padding:10px 14px;font-size:13px;line-height:1.5;
+}
+.expected-label{font-weight:600;font-size:11px;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--text-secondary);display:block;margin-bottom:4px}
+.expected-text{color:var(--text-primary)}
+.expected-src{color:var(--text-secondary);font-size:12px;margin-top:3px}
+
+/* annotation status bar */
+.ann-bar{
+  display:flex;gap:8px;align-items:center;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:12px 16px;margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.ann-bar .ann-status{flex:1;font-size:13px;color:var(--text-secondary)}
+.ann-bar .ann-status.has-note{color:var(--text-primary);font-weight:600}
+.quick-btn{
+  font:inherit;font-size:13px;font-weight:600;padding:6px 16px;
+  border-radius:var(--radius-sm);cursor:pointer;border:1px solid;
+  transition:opacity .15s;
+}
+.btn-pass{background:var(--pass-bg);color:var(--pass-text);border-color:var(--pass-border)}
+.btn-pass:hover{opacity:.8}
+.btn-fail{background:var(--fail-bg);color:var(--fail-text);border-color:var(--fail-border)}
+.btn-fail:hover{opacity:.8}
+.btn-clear{background:var(--bg-secondary);color:var(--text-secondary);border-color:var(--border)}
+.btn-clear:hover{opacity:.8}
+.ann-input{
+  font:inherit;font-size:13px;flex:1;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:6px 10px;background:var(--bg-card);outline:none;
+}
+.ann-input:focus{border-color:var(--border-selected)}
+.ann-input::placeholder{color:var(--text-secondary)}
+
+/* conversation */
+.conv-wrap{display:flex;gap:20px;align-items:flex-start}
+.conv-body{flex:1;min-width:0}
+.margin-col{width:240px;position:relative;flex-shrink:0}
+.turn-divider{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--text-secondary);
+  padding:8px 0 6px;display:flex;align-items:center;gap:8px;
+}
+.turn-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.lf-link{
+  font-size:11px;color:var(--text-secondary);text-decoration:none;
+  padding:2px 8px;border:1px solid var(--border);border-radius:var(--radius-pill);
+}
+.lf-link:hover{border-color:var(--border-selected);color:var(--brand)}
+.msg-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);margin-bottom:8px;overflow:hidden;
+}
+.msg-role{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;padding:7px 12px 5px;
+  border-bottom:1px solid var(--border);
+}
+.msg-role.r-user{color:var(--role-user);background:#eff6ff}
+.msg-role.r-agent{color:var(--role-agent);background:#f0fdf4}
+.msg-role.r-tool-call{color:var(--role-tool-call);background:#fffbeb}
+.msg-role.r-tool-result{color:var(--role-tool-result);background:#faf5ff}
+.msg-body{padding:10px 12px}
+.msg-text{white-space:pre-wrap;word-wrap:break-word;font-size:14px;line-height:1.6}
+.msg-text.annotatable{cursor:text}
+.tool-name{font-weight:700;font-size:14px;margin-bottom:6px}
+details.args summary{
+  cursor:pointer;color:var(--text-secondary);font-size:12px;user-select:none;
+}
+pre.json{
+  background:var(--bg-secondary);border-radius:var(--radius-sm);
+  padding:8px 10px;margin:6px 0 0;font-size:12px;
+  overflow-x:auto;white-space:pre;max-height:300px;overflow-y:auto;
+}
+.result-ok{color:var(--pass-text)}
+.result-err{color:var(--fail-text)}
+
+/* highlights */
+.hl{background:var(--hl);border-radius:2px;cursor:pointer}
+.hl.pending-highlight{background:var(--hl-pending)}
+.hl.sugg{background:var(--sugg);border-bottom:2px dashed var(--sugg-border)}
+.hl.outline{outline:2px solid var(--brand);outline-offset:1px}
+
+/* margin notes */
+.mnote{
+  position:absolute;left:0;width:100%;
+  background:var(--bg-card);border-left:3px solid var(--hl);
+  border-radius:4px;padding:7px 9px;font-size:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.1);
+}
+.mnote.sugg{border-left-color:var(--sugg-border);background:#faf5ff}
+.mnote.outline{box-shadow:0 0 0 2px var(--brand)}
+.mnote .quote{color:var(--text-secondary);font-style:italic;margin-bottom:3px;
+  font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mnote .body{white-space:pre-wrap;line-height:1.4}
+.mnote .tag{display:inline-block;font-size:10px;font-weight:700;
+  color:var(--sugg-border);text-transform:uppercase;margin-bottom:2px}
+.mnote .acts{margin-top:5px;display:flex;gap:6px}
+.mnote .acts button{
+  border:1px solid var(--border);background:var(--bg-secondary);
+  font:inherit;font-size:11px;padding:2px 7px;border-radius:4px;cursor:pointer;
+}
+.mnote .acts .accept{border-color:var(--pass-border);color:var(--pass-text)}
+.mnote .acts .reject{border-color:var(--fail-border);color:var(--fail-text)}
+.mnote.human .acts{visibility:hidden}
+.mnote.human:hover .acts{visibility:visible}
+
+/* annotation popover */
+#popover{
+  position:absolute;z-index:200;display:none;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);padding:8px;
+}
+#popover input{
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:6px 8px;font:inherit;width:300px;outline:none;
+}
+#popover input:focus{border-color:var(--border-selected)}
+#popover .hint{color:var(--text-secondary);font-size:11px;margin-top:4px}
+
+/* ── progress view ──────────────────────────────────────────────── */
+#progress-view{padding:20px;max-width:1000px;margin:0 auto}
+.section-title{
+  font-size:12px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--text-secondary);margin:18px 0 10px;
+}
+.progress-stats{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:10px;margin-bottom:16px;
+}
+.stat-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:12px 14px;
+}
+.stat-card .val{font-size:28px;font-weight:700;line-height:1}
+.stat-card .lbl{font-size:12px;color:var(--text-secondary);margin-top:4px}
+#treemap{display:flex;flex-wrap:wrap;gap:10px}
+.mode-block{
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px 14px;background:var(--bg-card);min-width:200px;flex:1 1 200px;
+  box-shadow:var(--shadow-sm);
+}
+.mode-block h3{
+  margin:0 0 4px;font-size:13px;font-family:ui-monospace,monospace;
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.mode-block .cnt{color:var(--text-secondary);font-weight:400;font-size:12px}
+.mode-block .def{color:var(--text-secondary);font-size:12px;margin:4px 0 8px}
+.mode-block .notes{list-style:none}
+.mode-block .notes li{
+  font-size:12px;padding:3px 0;border-top:1px dashed var(--border);
+  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.mode-block .notes li:hover{color:var(--brand)}
+.mode-status{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  padding:1px 6px;border-radius:8px;margin-left:6px;
+}
+.status-candidate{background:#fef3c7;color:#92400e}
+.status-confirmed{background:#d1fae5;color:#065f46}
+#sugg-queue{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:12px;
+}
+.queue-tools{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.queue-tools button{
+  font:inherit;font-size:12px;padding:4px 10px;
+  border-radius:var(--radius-sm);cursor:pointer;border:1px solid var(--border);
+  background:var(--bg-secondary);
+}
+.queue-tools .accept{border-color:var(--pass-border);color:var(--pass-text)}
+.queue-tools .dismiss{border-color:var(--fail-border);color:var(--fail-text)}
+.sugg-row{
+  display:flex;gap:8px;align-items:flex-start;
+  padding:7px 0;border-top:1px solid var(--border);font-size:13px;
+}
+.sugg-row .mode-name{
+  font-family:ui-monospace,monospace;font-size:11px;
+  color:var(--sugg-border);min-width:160px;
+}
+.sugg-row .sq{flex:1;cursor:pointer}
+.sugg-row .sq:hover{color:var(--brand)}
+.empty{color:var(--text-secondary);font-size:13px;padding:10px 0}
+#toast{
+  position:fixed;right:18px;bottom:18px;z-index:100;
+  background:var(--brand);color:#fff;padding:10px 16px;
+  border-radius:var(--radius-sm);font-size:13px;opacity:0;pointer-events:none;
+  transition:opacity .2s;max-width:320px;
+}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cartwheel <span style="opacity:.6;font-weight:400">error analysis</span></h1>
+  <div class="views" style="display:flex;gap:4px">
+    <button data-view="trace" class="active">Trace</button>
+    <button data-view="progress">Progress</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="nav" id="trace-nav">
+    <button id="prev" title="← previous">&#8592;</button>
+    <span class="pos" id="pos">0 / 0</span>
+    <button id="next" title="→ next">&#8594;</button>
+  </div>
+  <div class="counts" id="counts"></div>
+</header>
+
+<div id="filter-bar">
+  <span class="fbar-label">Filter:</span>
+  <select id="f-group"><option value="">All groups</option><option>coverage</option><option>challenge</option></select>
+  <select id="f-role"><option value="">All roles</option><option>shopper</option><option>merchant</option><option>support</option></select>
+  <select id="f-intent"><option value="">All intents</option></select>
+  <select id="f-status"><option value="">All</option><option value="annotated">Annotated</option><option value="pass">Pass</option><option value="fail">Fail noted</option><option value="unannotated">Unannotated</option></select>
+  <input id="search" type="text" placeholder="search ID or message…"/>
+  <span class="fbar-label" style="margin-left:auto" id="filter-count"></span>
+</div>
+
+<div id="trace-view" class="view active">
+  <div class="trace-wrap">
+    <div id="sc-header"></div>
+    <div id="ann-bar"></div>
+    <div class="conv-wrap">
+      <div class="conv-body" id="conv-body"></div>
+      <div class="margin-col" id="margin-col"></div>
+    </div>
+  </div>
+</div>
+
+<div id="progress-view" class="view">
+  <div class="progress-stats" id="prog-stats"></div>
+  <div class="section-title">Failure modes</div>
+  <div id="treemap"></div>
+  <div class="section-title">Agent suggestions</div>
+  <div id="sugg-queue"></div>
+</div>
+
+<div id="popover">
+  <input id="note-input" placeholder="describe the failure in your own words (Enter to save)"/>
+  <div class="hint">first failure only · Esc to cancel</div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ──────────────────────────────────────────────────────────────────
+   State + API
+────────────────────────────────────────────────────────────────── */
+const state = {
+  allSamples: [],   // full loaded list
+  filtered:   [],   // after filters
+  annotations: [],
+  suggestions: [],
+  patterns: {},
+  cur: 0,           // index in filtered
+};
+
+const api = {
+  async get(p) { const r = await fetch(p); return r.json(); },
+  async post(p, b) {
+    await fetch(p, {method:'POST',headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(b)});
+  },
+};
+
+function asAnnotationList(a) {
+  if (Array.isArray(a)) return a;
+  if (a && Array.isArray(a.annotations)) return a.annotations;
+  return [];
+}
+
+async function loadAll() {
+  const [samples, annotations, suggestions, patterns] = await Promise.all([
+    api.get('/api/samples'), api.get('/api/annotations'),
+    api.get('/api/suggestions'), api.get('/api/patterns'),
+  ]);
+  state.allSamples = Array.isArray(samples) ? samples : [];
+  state.annotations = asAnnotationList(annotations);
+  state.suggestions = Array.isArray(suggestions) ? suggestions : [];
+  state.patterns = (patterns && typeof patterns === 'object') ? patterns : {};
+  populateIntentFilter();
+  applyFilters();
+}
+
+function backupAnnotations() {
+  try { localStorage.setItem('cw_ann', JSON.stringify(state.annotations)); } catch(e) {}
+}
+async function saveAnnotations() {
+  backupAnnotations();
+  await api.post('/api/annotations', state.annotations);
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Filtering
+────────────────────────────────────────────────────────────────── */
+function populateIntentFilter() {
+  const intents = [...new Set(state.allSamples.map(s => s.meta?.intent).filter(Boolean))].sort();
+  const sel = document.getElementById('f-intent');
+  sel.innerHTML = '<option value="">All intents</option>' +
+    intents.map(i => `<option>${esc(i)}</option>`).join('');
+}
+
+function annForScenario(sid) {
+  return state.annotations.filter(a => a.trace_id === sid);
+}
+function statusOf(sid) {
+  const anns = annForScenario(sid);
+  if (!anns.length) return 'unannotated';
+  if (anns.some(a => a.verdict === 'pass')) return 'pass';
+  if (anns.some(a => a.verdict === 'fail' || a.note)) return 'fail';
+  return 'annotated';
+}
+
+function applyFilters() {
+  const group  = document.getElementById('f-group').value;
+  const role   = document.getElementById('f-role').value;
+  const intent = document.getElementById('f-intent').value;
+  const status = document.getElementById('f-status').value;
+  const q      = document.getElementById('search').value.trim().toLowerCase();
+
+  state.filtered = state.allSamples.filter(s => {
+    const m = s.meta || {};
+    if (group  && m.group   !== group)  return false;
+    if (role   && m.role    !== role)   return false;
+    if (intent && m.intent  !== intent) return false;
+    if (status) {
+      const st = statusOf(s.trace_id);
+      if (st !== status) return false;
+    }
+    if (q && !JSON.stringify(s).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (state.cur >= state.filtered.length) state.cur = 0;
+  document.getElementById('filter-count').textContent = `${state.filtered.length} shown`;
+  renderAll();
+}
+
+['f-group','f-role','f-intent','f-status'].forEach(id =>
+  document.getElementById(id).addEventListener('change', applyFilters));
+document.getElementById('search').addEventListener('input', applyFilters);
+
+/* ──────────────────────────────────────────────────────────────────
+   Navigation
+────────────────────────────────────────────────────────────────── */
+function gotoIndex(i) {
+  state.cur = Math.max(0, Math.min(i, state.filtered.length - 1));
+  renderAll();
+}
+function gotoScenario(sid) {
+  const i = state.filtered.findIndex(s => s.trace_id === sid);
+  if (i >= 0) { gotoIndex(i); switchView('trace'); }
+}
+document.getElementById('prev').onclick = () => gotoIndex(state.cur - 1);
+document.getElementById('next').onclick = () => gotoIndex(state.cur + 1);
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight' || e.key === 'l') gotoIndex(state.cur + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'h') gotoIndex(state.cur - 1);
+  if (e.key === 'n') markPass();
+  if (e.key === 'f') {
+    const inp = document.getElementById('quick-note');
+    if (inp) inp.focus(); else markFail();
+  }
+});
+
+/* ──────────────────────────────────────────────────────────────────
+   View switching
+────────────────────────────────────────────────────────────────── */
+document.querySelectorAll('.views button').forEach(b => {
+  b.onclick = () => switchView(b.dataset.view);
+});
+function switchView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById(v + '-view').classList.add('active');
+  document.querySelectorAll('.views button').forEach(b =>
+    b.classList.toggle('active', b.dataset.view === v));
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Rendering: trace view
+────────────────────────────────────────────────────────────────── */
+function cur() { return state.filtered[state.cur]; }
+
+function renderAll() {
+  updateNav();
+  renderHeader();
+  renderAnnotationBar();
+  renderConv();
+  renderProgress();
+}
+
+function updateNav() {
+  const total = state.filtered.length;
+  document.getElementById('pos').textContent = total
+    ? `${state.cur + 1} / ${total}` : '0 / 0';
+  const ann = state.annotations.filter(a => a.verdict || a.note);
+  const noFail = state.annotations.filter(a => a.verdict === 'pass');
+  document.getElementById('counts').textContent =
+    `${ann.length} annotated · ${noFail.length} pass`;
+}
+
+function renderHeader() {
+  const s = cur();
+  const el = document.getElementById('sc-header');
+  if (!s) { el.innerHTML = '<div style="padding:12px;color:var(--text-secondary)">No scenarios match filters.</div>'; return; }
+  const m = s.meta || {};
+  const badges = [];
+  if (m.group) badges.push(`<span class="badge b-${m.group}">${esc(m.group)}</span>`);
+  if (m.role)  badges.push(`<span class="badge b-neutral">${esc(m.role)}</span>`);
+  if (m.intent) badges.push(`<span class="badge b-neutral">${esc(m.intent)}</span>`);
+  if (m.difficulty) badges.push(`<span class="badge b-neutral">${esc(m.difficulty)}</span>`);
+  if (m.user_style) badges.push(`<span class="badge b-neutral" style="opacity:.7">${esc(m.user_style)}</span>`);
+  if (m.dq) badges.push(`<span class="badge b-dq">DQ: ${esc(m.dq)}</span>`);
+  if (m.turn_count > 1) badges.push(`<span class="badge b-neutral">${m.turn_count} turns</span>`);
+
+  let expHtml = '';
+  if (s.expected_text) {
+    const evalLabel = s.expected_eval === 'objective' ? 'objective' : 'human judgment';
+    expHtml = `<div class="expected-box">
+      <span class="expected-label">${esc(evalLabel)}</span>
+      <div class="expected-text">${esc(s.expected_text)}</div>
+      ${s.expected_src ? `<div class="expected-src">Source: ${esc(s.expected_src)}</div>` : ''}
+    </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="sc-header">
+      <div class="sc-id">${esc(m.scenario_id || s.trace_id)}</div>
+      <div class="sc-badges">${badges.join('')}</div>
+      ${expHtml}
+    </div>`;
+}
+
+function renderAnnotationBar() {
+  const s = cur();
+  const el = document.getElementById('ann-bar');
+  if (!s) { el.innerHTML = ''; return; }
+  const anns = annForScenario(s.trace_id);
+  const passAnn = anns.find(a => a.verdict === 'pass');
+  const failAnns = anns.filter(a => a.verdict === 'fail' || (a.note && !a.verdict));
+  let statusHtml = '';
+  if (passAnn) {
+    statusHtml = `<span class="ann-status has-note" style="color:var(--pass-text)">✓ No failure observed</span>`;
+  } else if (failAnns.length) {
+    statusHtml = `<span class="ann-status has-note">${failAnns.map(a => `"${esc(clip(a.note||'',80))}"`).join(' · ')}</span>`;
+  } else {
+    statusHtml = `<span class="ann-status">Not yet annotated — or type a note and press Enter</span>`;
+  }
+
+  el.innerHTML = `
+    <div class="ann-bar">
+      ${statusHtml}
+      <input class="ann-input" id="quick-note" placeholder="describe what went wrong (optional, then press Enter or click Mark fail)"/>
+      <button class="quick-btn btn-pass" id="btn-pass" title="keyboard: n">✓ No failure</button>
+      <button class="quick-btn btn-fail" id="btn-fail" title="keyboard: f">✗ Mark fail</button>
+      ${anns.length ? `<button class="quick-btn btn-clear" id="btn-clear">Clear</button>` : ''}
+    </div>`;
+
+  const input = document.getElementById('quick-note');
+  input.addEventListener('keydown', async e => {
+    if (e.key === 'Enter') {
+      const note = input.value.trim() || 'failure observed';
+      await addNote(s.trace_id, note, 'fail');
+      input.value = '';
+    } else if (e.key === 'Escape') { input.value = ''; input.blur(); }
+  });
+  document.getElementById('btn-pass').onclick = markPass;
+  document.getElementById('btn-fail').onclick = async () => {
+    const note = input.value.trim() || 'failure observed';
+    await addNote(s.trace_id, note, 'fail');
+    input.value = '';
+  };
+  const clr = document.getElementById('btn-clear');
+  if (clr) clr.onclick = clearAnnotations;
+}
+
+function focusNoteInput() {
+  const inp = document.getElementById('quick-note');
+  if (inp) inp.focus();
+}
+
+async function markPass() {
+  const s = cur();
+  if (!s) return;
+  state.annotations = state.annotations.filter(a => a.trace_id !== s.trace_id);
+  state.annotations.push({
+    id: 'a' + Date.now(),
+    trace_id: s.trace_id,
+    note: 'No failure observed',
+    verdict: 'pass',
+    ts: new Date().toISOString(),
+  });
+  await saveAnnotations();
+  renderAll();
+  toast('Pass · moving to next');
+  setTimeout(() => gotoIndex(state.cur + 1), 400);
+}
+
+async function markFail(note = 'failure observed') {
+  const s = cur();
+  if (!s) return;
+  await addNote(s.trace_id, note, 'fail');
+}
+
+async function addNote(sid, note, verdict = 'fail') {
+  state.annotations.push({
+    id: 'a' + Date.now(),
+    trace_id: sid,
+    note, verdict,
+    ts: new Date().toISOString(),
+  });
+  await saveAnnotations();
+  renderAll();
+  toast('Saved · moving to next');
+  setTimeout(() => gotoIndex(state.cur + 1), 400);
+}
+
+async function clearAnnotations() {
+  const s = cur();
+  if (!s) return;
+  state.annotations = state.annotations.filter(a => a.trace_id !== s.trace_id);
+  await saveAnnotations();
+  renderAll();
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Conversation rendering
+────────────────────────────────────────────────────────────────── */
+function renderConv() {
+  const s = cur();
+  const body = document.getElementById('conv-body');
+  if (!s || !s.turns) { body.innerHTML = ''; return; }
+
+  const html = [];
+  s.turns.forEach((turn, ti) => {
+    const lf = turn.langfuse_url
+      ? ` <a class="lf-link" href="${esc(turn.langfuse_url)}" target="_blank">Langfuse ↗</a>` : '';
+    html.push(`<div class="turn-divider">Turn ${turn.turn_num}${lf}</div>`);
+
+    // User message
+    html.push(`<div class="msg-card">
+      <div class="msg-role r-user">User</div>
+      <div class="msg-body"><div class="msg-text annotatable" data-sid="${esc(s.trace_id)}" data-ti="${ti}" data-part="user">${esc(turn.user || '')}</div></div>
+    </div>`);
+
+    // Tool steps
+    (turn.tools || []).forEach((tool, toolIdx) => {
+      const ok = tool.result && !tool.result.error && tool.result.ok !== false;
+      const statusCls = tool.result && tool.result.error === 'permission_denied'
+        ? 'result-err'
+        : (ok ? 'result-ok' : 'result-err');
+      const argJson = pretty(tool.arguments);
+      const resJson = pretty(tool.result);
+      const resShort = resJson.length > 200 ? resJson.slice(0, 200) + '…' : resJson;
+      html.push(`<div class="msg-card">
+        <div class="msg-role r-tool-call">Tool call · ${esc(tool.name)}${tool.latency_ms ? ` · ${tool.latency_ms}ms` : ''}</div>
+        <div class="msg-body">
+          <details class="args"><summary>arguments</summary><pre class="json">${esc(argJson)}</pre></details>
+          <details class="args" style="margin-top:6px">
+            <summary class="result-summary ${statusCls}">result ${ok?'✓':'✗'} ${esc(resShort)}</summary>
+            <pre class="json annotatable" data-sid="${esc(s.trace_id)}" data-ti="${ti}" data-part="tool-${toolIdx}">${esc(resJson)}</pre>
+          </details>
+        </div>
+      </div>`);
+    });
+
+    // Agent reply
+    html.push(`<div class="msg-card">
+      <div class="msg-role r-agent">Agent</div>
+      <div class="msg-body"><div class="msg-text annotatable" data-sid="${esc(s.trace_id)}" data-ti="${ti}" data-part="agent">${esc(turn.agent || '')}</div></div>
+    </div>`);
+  });
+
+  body.innerHTML = html.join('');
+  applyHighlights();
+  layoutMargin();
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Inline text selection → annotation popover
+────────────────────────────────────────────────────────────────── */
+let pendingRange = null, pendingCtx = null;
+
+document.getElementById('conv-body').addEventListener('mouseup', () => {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+  const text = sel.toString().trim();
+  if (!text || text.length < 3) return;
+  const anchor = sel.anchorNode?.parentElement?.closest('.annotatable');
+  if (!anchor) return;
+  const range = sel.getRangeAt(0);
+  const span = document.createElement('span');
+  span.className = 'hl pending-highlight';
+  try { range.surroundContents(span); } catch(e) { return; }
+  pendingRange = span;
+  const sid = anchor.dataset.sid || cur()?.trace_id || '';
+  pendingCtx = { trace_id: sid, quote: text };
+  sel.removeAllRanges();
+  const rect = span.getBoundingClientRect();
+  const pop = document.getElementById('popover');
+  pop.style.display = 'block';
+  pop.style.left = (window.scrollX + rect.left) + 'px';
+  pop.style.top  = (window.scrollY + rect.bottom + 6) + 'px';
+  const inp = document.getElementById('note-input');
+  inp.value = ''; inp.focus();
+});
+
+document.getElementById('note-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') commitInlineAnnotation();
+  if (e.key === 'Escape') cancelInlineAnnotation();
+});
+document.addEventListener('mousedown', e => {
+  const pop = document.getElementById('popover');
+  if (pop.style.display === 'block' && !pop.contains(e.target)) cancelInlineAnnotation();
+});
+
+function clearPending() {
+  if (pendingRange?.parentNode) {
+    const p = pendingRange.parentNode;
+    while (pendingRange.firstChild) p.insertBefore(pendingRange.firstChild, pendingRange);
+    p.removeChild(pendingRange);
+    p.normalize();
+  }
+  pendingRange = null; pendingCtx = null;
+  document.getElementById('popover').style.display = 'none';
+}
+function cancelInlineAnnotation() { clearPending(); renderConv(); }
+async function commitInlineAnnotation() {
+  const note = document.getElementById('note-input').value.trim();
+  if (!note || !pendingCtx) { clearPending(); return; }
+  state.annotations.push({
+    id: 'a' + Date.now() + Math.random().toString(36).slice(2,5),
+    trace_id: pendingCtx.trace_id,
+    quote: pendingCtx.quote,
+    note, verdict: 'fail',
+    ts: new Date().toISOString(),
+  });
+  clearPending();
+  await saveAnnotations();
+  renderAll();
+  toast('Inline annotation saved');
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Highlights + margin notes (from reference)
+────────────────────────────────────────────────────────────────── */
+function itemsForCur() {
+  const sid = cur()?.trace_id;
+  if (!sid) return [];
+  const anns = state.annotations.filter(a => a.trace_id === sid && a.quote)
+    .map(a => ({...a, kind:'human'}));
+  const sugg = state.suggestions.filter(s => s.trace_id === sid)
+    .map(s => ({...s, kind:'sugg'}));
+  return [...anns, ...sugg];
+}
+
+function applyHighlights() {
+  const items = itemsForCur();
+  document.querySelectorAll('.annotatable').forEach(el => {
+    const mine = items.filter(it => !it.quote || el.textContent.includes(it.quote));
+    if (!mine.length) return;
+    let text = el.textContent;
+    const ranges = [];
+    mine.forEach(it => {
+      if (!it.quote) return;
+      const pos = text.indexOf(it.quote);
+      if (pos >= 0) ranges.push([pos, pos + it.quote.length, it]);
+    });
+    if (!ranges.length) return;
+    ranges.sort((a,b) => a[0]-b[0]);
+    let out = '', cursor = 0;
+    ranges.forEach(([s,e,it]) => {
+      if (s < cursor) return;
+      out += esc(text.slice(cursor,s));
+      const cls = it.kind==='sugg' ? 'hl sugg' : 'hl';
+      out += `<span class="${cls}" data-item="${it.id}">${esc(text.slice(s,e))}</span>`;
+      cursor = e;
+    });
+    out += esc(text.slice(cursor));
+    el.innerHTML = out;
+  });
+}
+
+function layoutMargin() {
+  const col = document.getElementById('margin-col');
+  col.innerHTML = '';
+  const items = itemsForCur();
+  if (!items.length) return;
+  const colRect = col.getBoundingClientRect();
+  let lastBottom = 0;
+  const withPos = items.map(it => {
+    const hl = document.querySelector(`.hl[data-item="${it.id}"]`);
+    const top = hl ? (hl.getBoundingClientRect().top - colRect.top) : 0;
+    return {it, top, hl};
+  }).sort((a,b) => a.top - b.top);
+
+  withPos.forEach(({it, top, hl}) => {
+    const note = document.createElement('div');
+    note.className = 'mnote ' + (it.kind==='sugg' ? 'sugg' : 'human');
+    note.dataset.item = it.id;
+    let html = '';
+    if (it.kind==='sugg') html += `<div class="tag">agent · ${esc(it.mode||'')}</div>`;
+    if (it.quote) html += `<div class="quote">"${esc(clip(it.quote,70))}"</div>`;
+    html += `<div class="body">${esc(it.note||'')}</div>`;
+    if (it.kind==='sugg') {
+      html += `<div class="acts"><button class="accept" data-accept="${it.id}">accept</button>` +
+              `<button class="reject" data-reject="${it.id}">dismiss</button></div>`;
+    } else {
+      html += `<div class="acts"><button data-del="${it.id}">delete</button></div>`;
+    }
+    note.innerHTML = html;
+    const y = Math.max(top, lastBottom);
+    note.style.top = y + 'px';
+    col.appendChild(note);
+    lastBottom = y + note.offsetHeight + 8;
+    if (hl) {
+      note.addEventListener('mouseenter', () => hl.classList.add('outline'));
+      note.addEventListener('mouseleave', () => hl.classList.remove('outline'));
+      hl.addEventListener('mouseenter', () => note.classList.add('outline'));
+      hl.addEventListener('mouseleave', () => note.classList.remove('outline'));
+    }
+  });
+  col.querySelectorAll('[data-accept]').forEach(b =>
+    b.onclick = () => acceptSugg(b.dataset.accept));
+  col.querySelectorAll('[data-reject]').forEach(b =>
+    b.onclick = () => dismissSugg(b.dataset.reject));
+  col.querySelectorAll('[data-del]').forEach(b =>
+    b.onclick = () => deleteAnn(b.dataset.del));
+}
+
+async function acceptSugg(id) {
+  const s = state.suggestions.find(x => x.id===id);
+  if (!s) return;
+  state.annotations.push({
+    id: 'a'+Date.now(), trace_id: s.trace_id, quote: s.quote,
+    note: s.mode ? `[${s.mode}]` : '(accepted)', verdict: 'fail',
+    source: 'accepted_suggestion', mode: s.mode, ts: new Date().toISOString(),
+  });
+  state.suggestions = state.suggestions.filter(x => x.id!==id);
+  await saveAnnotations();
+  await api.post('/api/suggestions', state.suggestions);
+  renderAll();
+}
+async function dismissSugg(id) {
+  state.suggestions = state.suggestions.filter(x => x.id!==id);
+  await api.post('/api/suggestions', state.suggestions);
+  renderAll();
+}
+async function deleteAnn(id) {
+  state.annotations = state.annotations.filter(a => a.id!==id);
+  await saveAnnotations(); renderAll();
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Progress view
+────────────────────────────────────────────────────────────────── */
+function renderProgress() {
+  renderStats();
+  renderTreemap();
+  renderQueue();
+}
+
+function renderStats() {
+  const total = state.allSamples.length;
+  const reviewed = new Set(state.annotations.map(a => a.trace_id)).size;
+  const passed = state.annotations.filter(a => a.verdict==='pass').length;
+  const failed = new Set(state.annotations.filter(a => a.verdict==='fail'||a.note).map(a=>a.trace_id)).size;
+  const modes = Object.keys(state.patterns).length;
+  document.getElementById('prog-stats').innerHTML = `
+    <div class="stat-card"><div class="val">${total}</div><div class="lbl">Total scenarios</div></div>
+    <div class="stat-card"><div class="val">${reviewed}</div><div class="lbl">Reviewed</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--pass-text)">${passed}</div><div class="lbl">No failure</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--fail-text)">${failed}</div><div class="lbl">Failure noted</div></div>
+    <div class="stat-card"><div class="val">${modes}</div><div class="lbl">Failure modes</div></div>
+  `;
+}
+
+function normPatterns(p) {
+  if (!p || typeof p!=='object') return [];
+  if (Array.isArray(p.modes)) return p.modes.filter(m=>m&&m.name);
+  return Object.entries(p).map(([name,m])=>({name,...(m||{})}));
+}
+function modeCount(m) {
+  if (typeof m.count==='number') return m.count;
+  return (m.example_trace_ids||[]).length || (m.example_quotes||[]).length;
+}
+
+function renderTreemap() {
+  const el = document.getElementById('treemap');
+  const modes = normPatterns(state.patterns);
+  if (!modes.length) {
+    el.innerHTML = '<div class="empty">No modes yet. Annotate traces, then ask the agent to group them.</div>';
+    return;
+  }
+  modes.sort((a,b) => modeCount(b)-modeCount(a));
+  el.innerHTML = modes.map(m => {
+    const ids = m.example_trace_ids||[];
+    const quotes = m.example_quotes||[];
+    const items = (quotes.length ? quotes : ids).slice(0,5).map((val,i) =>
+      `<li data-tid="${esc(quotes.length?(ids[i]||''):val)}">${esc(clip(val,85))}</li>`).join('');
+    const st = m.status||'candidate';
+    return `<div class="mode-block">
+      <h3>${esc(m.name)}<span class="mode-status status-${st}">${st}</span><span class="cnt">${modeCount(m)}</span></h3>
+      <div class="def">${esc(m.definition||'')}</div>
+      <ul class="notes">${items}</ul>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('li[data-tid]').forEach(li => {
+    li.onclick = () => { if (li.dataset.tid) gotoScenario(li.dataset.tid); };
+  });
+}
+
+function renderQueue() {
+  const el = document.getElementById('sugg-queue');
+  if (!state.suggestions.length) {
+    el.innerHTML = '<div class="empty">No agent suggestions pending.</div>'; return;
+  }
+  const rows = state.suggestions.map(s =>
+    `<div class="sugg-row">
+      <input type="checkbox" data-id="${s.id}" checked/>
+      <span class="mode-name">${esc(s.mode||'')}</span>
+      <span class="sq" data-tid="${esc(s.trace_id)}">"${esc(clip(s.quote||'',100))}"</span>
+    </div>`).join('');
+  el.innerHTML = `
+    <div class="queue-tools">
+      <label><input type="checkbox" id="sel-all" checked/> select all</label>
+      <button class="accept" id="accept-sel">Accept selected</button>
+      <button class="dismiss" id="dismiss-sel">Dismiss selected</button>
+    </div>${rows}`;
+  document.getElementById('sel-all').onchange = e =>
+    el.querySelectorAll('input[data-id]').forEach(cb => cb.checked = e.target.checked);
+  document.getElementById('accept-sel').onclick = async () => {
+    const ids = [...el.querySelectorAll('input[data-id]:checked')].map(cb => cb.dataset.id);
+    for (const id of ids) await acceptSugg(id);
+  };
+  document.getElementById('dismiss-sel').onclick = async () => {
+    const ids = [...el.querySelectorAll('input[data-id]:checked')].map(cb => cb.dataset.id);
+    state.suggestions = state.suggestions.filter(s => !ids.includes(s.id));
+    await api.post('/api/suggestions', state.suggestions); renderAll();
+  };
+  el.querySelectorAll('.sq[data-tid]').forEach(sp =>
+    sp.onclick = () => gotoScenario(sp.dataset.tid));
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Polling for new suggestions/patterns
+────────────────────────────────────────────────────────────────── */
+let lastSuggHash = '', lastPatHash = '';
+setInterval(async () => {
+  try {
+    const [sugg, pat] = await Promise.all([
+      api.get('/api/suggestions'), api.get('/api/patterns')
+    ]);
+    const sh = JSON.stringify(sugg), ph = JSON.stringify(pat);
+    if (sh !== lastSuggHash || ph !== lastPatHash) {
+      lastSuggHash = sh; lastPatHash = ph;
+      state.suggestions = Array.isArray(sugg) ? sugg : [];
+      state.patterns = pat && typeof pat==='object' ? pat : {};
+      renderProgress();
+      if (sh !== lastSuggHash) toast('New suggestions from agent');
+    }
+  } catch(e) {}
+}, 3000);
+
+/* ──────────────────────────────────────────────────────────────────
+   Utilities
+────────────────────────────────────────────────────────────────── */
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function pretty(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'string') return v;
+  try { return JSON.stringify(v, null, 2); } catch(e) { return String(v); }
+}
+function clip(s, n) { s = String(s||''); return s.length > n ? s.slice(0,n)+'…' : s; }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Boot
+────────────────────────────────────────────────────────────────── */
+loadAll().then(() => renderAll());
+</script>
+</body>
+</html>

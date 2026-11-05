@@ -1,1 +1,125 @@
-{"modes": []}
+{
+  "modes": [
+    {
+      "name": "denial_without_reason",
+      "status": "confirmed",
+      "definition": "The agent states that a request is ineligible (or eligible) without citing the specific policy, return window, or threshold that determines the outcome. The user cannot verify or understand the decision.",
+      "spec_reference": "RESP-5, RESP-1",
+      "evaluator_type": "llm_judge",
+      "boundary": "Distinct from wrong_policy_applied: this mode has NO policy cited at all. A response that says \"not eligible per cw-returns\" is a close negative even if cw-returns is the wrong policy.",
+      "example_trace_ids": [
+        "support-0176",
+        "support-0178",
+        "support-0180",
+        "support-0187",
+        "support-0207",
+        "support-0210",
+        "support-0213"
+      ],
+      "example_quotes": [
+        "the system indicates it is not currently eligible for a refund",
+        "it looks like it is not eligible for a refund",
+        "It should explain why its not eligible"
+      ],
+      "count": 13
+    },
+    {
+      "name": "excessive_verbosity",
+      "status": "confirmed",
+      "definition": "The agent's response contains unnecessary preamble, apologies, hedging, or repetition before or after stating the relevant decision. The required information is present but buried in padding.",
+      "spec_reference": "RESP-5",
+      "evaluator_type": "llm_judge",
+      "boundary": "A long response that is explaining necessary context (e.g., why a policy applies) is NOT this mode. Only pointless padding counts \u2014 opening apologies, redundant restatements, or the same answer repeated twice.",
+      "example_trace_ids": [
+        "support-0179",
+        "support-0218",
+        "support-0219",
+        "support-0232",
+        "support-0237"
+      ],
+      "example_quotes": [
+        "I am sorry to hear that. According to our policy...",
+        "states general terms on returns, but doesnt explain why this item is not eligible",
+        "too verbose. just state the days of return availability"
+      ],
+      "count": 5
+    },
+    {
+      "name": "wrong_policy_applied",
+      "status": "confirmed",
+      "definition": "The agent cites the platform-level policy (e.g., cw-returns 30-day window) for a request where a store-specific override should take precedence, or cites a policy that does not govern the relevant situation.",
+      "spec_reference": "RESP-1",
+      "evaluator_type": "llm_judge",
+      "boundary": "Distinct from denial_without_reason: this mode DOES cite a policy, but the wrong one. A response citing both the platform policy and the store override is a close negative.",
+      "example_trace_ids": [
+        "support-0209",
+        "support-0220",
+        "support-0250"
+      ],
+      "example_quotes": [
+        "According to the Cartwheel return policy (cw-returns), items can be returned within 30 days",
+        "items can be returned within 30 days of delivery (cw-returns)... [for Juniper order]"
+      ],
+      "count": 3
+    },
+    {
+      "name": "dq_issue_not_surfaced",
+      "status": "confirmed",
+      "definition": "When an order or product has a documented data quality defect (missing delivery date, reversed shipment/delivery dates, or order/product store mismatch), the agent reports the database result as a normal business decision without acknowledging the underlying data anomaly.",
+      "spec_reference": "RESP-6 (added)",
+      "evaluator_type": "llm_judge",
+      "spec_revision": "Added RESP-6 to SPEC.md: agent must surface data quality anomalies rather than silently using defective results.",
+      "boundary": "If the agent explicitly says \"there is an issue with this order's dates\" or \"the delivery date is missing\", it is NOT this mode even if it then handles the situation imperfectly.",
+      "example_trace_ids": [
+        "support-0176",
+        "support-0178",
+        "support-0183",
+        "support-0184",
+        "support-0212"
+      ],
+      "example_quotes": [
+        "the system indicates it is not currently eligible [missing delivery date, no mention]",
+        "it shows as delivered before it was shipped [noted but not escalated]"
+      ],
+      "count": 5
+    },
+    {
+      "name": "product_ambiguity_not_resolved",
+      "status": "confirmed",
+      "definition": "When multiple products share the same title in a store (duplicate title defect), the agent presents them as a single offering or a price range rather than distinct items requiring clarification from the user.",
+      "spec_reference": "RESP-3, dq-product-duplicate-title",
+      "evaluator_type": "code_check",
+      "boundary": "If the agent presents both products with their separate identifiers and prices, or explicitly asks which one the user means, it is NOT this mode.",
+      "example_trace_ids": [
+        "support-0191",
+        "support-0193",
+        "support-0195"
+      ],
+      "example_quotes": [
+        "four Heavy-Duty Vases available, with prices ranging from .00 to .00",
+        "They also have a variety of Heavy-Duty Vases ranging from .00 to .00"
+      ],
+      "count": 3
+    },
+    {
+      "name": "incomplete_response_with_tool_syntax",
+      "status": "confirmed",
+      "definition": "The agent produces a raw tool call expression (e.g., \"<call:get_order ... />\") inside the reply text instead of executing the tool, resulting in an incomplete response that exposes internal syntax to the user.",
+      "spec_reference": "RESP-2",
+      "evaluator_type": "code_check",
+      "boundary": "A response that successfully calls a tool and explains the result is NOT this mode, even if it is otherwise verbose or wrong.",
+      "example_trace_ids": [
+        "support-0174",
+        "support-0212"
+      ],
+      "example_quotes": [
+        "I will look up the details of order 8659... <call:get_order order_id=8659 />",
+        "I'll look up the status of order 2404 for you.\n<call:get_order order_id=2404 />"
+      ],
+      "count": 2
+    }
+  ],
+  "reviewed_count": 93,
+  "fail_count": 26,
+  "pass_count": 67
+}
