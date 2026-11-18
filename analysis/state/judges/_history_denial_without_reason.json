@@ -1,0 +1,24 @@
+{
+  "versions": [
+    {
+      "judge_id": "denial_without_reason-v0",
+      "prompt_hash": "f804e933662c"
+    },
+    {
+      "judge_id": "denial_without_reason-v1",
+      "prompt_hash": "f804e933662c"
+    },
+    {
+      "judge_id": "denial_without_reason-v2",
+      "prompt_hash": "ab61f85081e1"
+    },
+    {
+      "judge_id": "denial_without_reason-v3",
+      "prompt_hash": "ab61f85081e1"
+    },
+    {
+      "judge_id": "denial_without_reason-v4",
+      "prompt_hash": "27fe5aeea9d3"
+    }
+  ]
+}
