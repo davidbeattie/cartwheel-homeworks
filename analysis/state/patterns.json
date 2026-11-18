@@ -17,9 +17,11 @@
         "support-0213"
       ],
       "example_quotes": [
-        "the system indicates it is not currently eligible for a refund",
-        "it looks like it is not eligible for a refund",
-        "It should explain why its not eligible"
+        "support-0176",
+        "support-0178",
+        "support-0180",
+        "support-0187",
+        "support-0207"
       ],
       "count": 13
     },
@@ -38,9 +40,11 @@
         "support-0237"
       ],
       "example_quotes": [
-        "I am sorry to hear that. According to our policy...",
-        "states general terms on returns, but doesnt explain why this item is not eligible",
-        "too verbose. just state the days of return availability"
+        "support-0179",
+        "support-0218",
+        "support-0219",
+        "support-0232",
+        "support-0237"
       ],
       "count": 5
     },
@@ -57,8 +61,9 @@
         "support-0250"
       ],
       "example_quotes": [
-        "According to the Cartwheel return policy (cw-returns), items can be returned within 30 days",
-        "items can be returned within 30 days of delivery (cw-returns)... [for Juniper order]"
+        "support-0209",
+        "support-0220",
+        "support-0250"
       ],
       "count": 3
     },
@@ -78,8 +83,11 @@
         "support-0212"
       ],
       "example_quotes": [
-        "the system indicates it is not currently eligible [missing delivery date, no mention]",
-        "it shows as delivered before it was shipped [noted but not escalated]"
+        "support-0176",
+        "support-0178",
+        "support-0183",
+        "support-0184",
+        "support-0212"
       ],
       "count": 5
     },
@@ -96,8 +104,9 @@
         "support-0195"
       ],
       "example_quotes": [
-        "four Heavy-Duty Vases available, with prices ranging from .00 to .00",
-        "They also have a variety of Heavy-Duty Vases ranging from .00 to .00"
+        "support-0191",
+        "support-0193",
+        "support-0195"
       ],
       "count": 3
     },
@@ -113,8 +122,8 @@
         "support-0212"
       ],
       "example_quotes": [
-        "I will look up the details of order 8659... <call:get_order order_id=8659 />",
-        "I'll look up the status of order 2404 for you.\n<call:get_order order_id=2404 />"
+        "support-0174",
+        "support-0212"
       ],
       "count": 2
     }

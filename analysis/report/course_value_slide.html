@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: #EDEFFC;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .slide {
+    width: 100%;
+    max-width: 960px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.12);
+    overflow: hidden;
+  }
+  .header {
+    background: #10005B;
+    color: #fff;
+    padding: 32px 40px 28px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 10px;
+  }
+  .title {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,.7);
+    font-weight: 400;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .col { padding: 32px 40px; }
+  .col:first-child { border-right: 1px solid #EDEFFC; }
+  .col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #5D5F6F;
+    margin-bottom: 20px;
+  }
+  .step { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #10005B; color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text strong { display: block; font-size: 13px; font-weight: 700; color: #000; margin-bottom: 2px; }
+  .step-text span { font-size: 12px; color: #5D5F6F; line-height: 1.5; }
+  .impact-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+  .impact-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+  .impact-text strong { display: block; font-size: 13px; font-weight: 700; color: #000; margin-bottom: 2px; }
+  .impact-text span { font-size: 12px; color: #5D5F6F; line-height: 1.5; }
+  .footer {
+    background: #F6F6FF;
+    border-top: 1px solid #EDEFFC;
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-quote { font-size: 13px; font-style: italic; color: #38317F; font-weight: 600; }
+  .footer-tag { font-size: 11px; font-weight: 700; color: #5D5F6F; letter-spacing: .06em; text-transform: uppercase; }
+  .pill {
+    display: inline-block; background: #E5F1ED; color: #2E7D32;
+    font-size: 10px; font-weight: 700; padding: 2px 8px;
+    border-radius: 100px; text-transform: uppercase; letter-spacing: .05em; margin-left: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="header">
+    <div class="eyebrow">Evaluating &amp; Improving AI Agents · Course Overview</div>
+    <div class="title">Knowing When Your AI Agent Is Wrong —<br/>Before Your Users Do</div>
+    <div class="subtitle">A systematic methodology for measuring, tracking, and improving AI agent reliability in production</div>
+  </div>
+
+  <!-- journey banner -->
+  <div style="background:#EBECFD;border-bottom:1px solid #C2C5E6;padding:14px 40px;display:flex;gap:0;align-items:stretch;">
+    <div style="flex:1;padding-right:24px;border-right:2px solid #C2C5E6;">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5B55B0;margin-bottom:4px;">Prior work</div>
+      <div style="font-size:12px;color:#1a1a1a;line-height:1.5;">Intent analysis on production user queries — grouping prompts by intent, identifying contextual variables — with Langfuse already in place to capture live traffic from our latest AI models.</div>
+    </div>
+    <div style="flex:1;padding:0 24px;border-right:2px solid #C2C5E6;">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5B55B0;margin-bottom:4px;">This course</div>
+      <div style="font-size:12px;color:#1a1a1a;line-height:1.5;">Provides the structured framework — dimensions, grounded test cases, trace review, validated judges — to turn that exploratory work into a repeatable, measurable evaluation process.</div>
+    </div>
+    <div style="flex:1;padding-left:24px;">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#2E7D32;margin-bottom:4px;">Where this takes us</div>
+      <div style="font-size:12px;color:#1a1a1a;line-height:1.5;">A production eval pipeline built on the intent discovery work — systematic failure detection, automated judges, and continuous monitoring for Woody and Insight Assistant.</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="col">
+      <div class="col-title">What we're learning — full course arc</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Build a traceable agent</strong>
+          <span>Instrument every request with structured observability — authenticated identity, tool calls, model decisions, and results — all captured in a trace store.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Generate grounded test cases</strong>
+          <span>Define dimensions of variation and build scenarios from real data with known correct answers. Keep coverage and challenge sets separate so hard cases don't get buried.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Review traces and name failure modes</strong>
+          <span>Human reviewers read sampled traces against expected outcomes (open coding), then group observations into named, binary failure modes (axial coding). Human judgement is non-negotiable at this step.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <strong>Build and validate automated judges</strong>
+          <span>Write LLM judge prompts for each failure mode. Measure judge accuracy against human labels — precision, recall, and corrected prevalence. Only trust a judge you have validated.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text">
+          <strong>Adversarial and security testing</strong>
+          <span>Red-team the agent with deliberate prompt injections, privilege escalation attempts, and malicious inputs. Add guardrails and test that they hold under attack.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-text">
+          <strong>Monitor, improve, and measure impact</strong>
+          <span>Run the evaluation suite on a schedule to detect regressions. Run controlled experiments — prompt changes, model swaps, guardrail additions — and measure whether failure rates actually improve.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="col-title">Why this matters for the business</div>
+
+      <div class="impact-item">
+        <div class="impact-icon" style="background:#EBECFD">🔗</div>
+        <div class="impact-text">
+          <strong>Builds on work already in progress</strong>
+          <span>Intent analysis and contextual variable identification on production queries is exactly what the course formalises as dimension definition and tuple generation. The infrastructure — Langfuse, live prompt capture — is already there. This course provides the rigorous process to scale it.</span>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon" style="background:#EEF2FF">🧭</div>
+        <div class="impact-text">
+          <strong>Turns intuition into repeatable process</strong>
+          <span>Exploratory intent clustering becomes formal dimension planning. Ad-hoc grouping becomes axial coding with binary failure definitions. Informal spot-checks become validated LLM judges. The course doesn't introduce new territory — it structures what already exists.</span>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon" style="background:#E5F1ED">🔍</div>
+        <div class="impact-text">
+          <strong>Find failures before users do</strong>
+          <span>Systematic trace review surfaces failure patterns that random testing and user complaints miss — including failures that only appear on edge cases or rare data states.</span>
+        </div>
+      </div>
+        <div class="impact-text">
+          <strong>Close specification gaps</strong>
+          <span>Reading real traces reveals requirements that weren't in the original spec. Trace review in this course led directly to a new requirement that no one had written down.</span>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon" style="background:#FEF6E4">⚡</div>
+        <div class="impact-text">
+          <strong>Deploy changes with confidence</strong>
+          <span>An automated evaluation suite means model upgrades, prompt changes, and new features can be measured before release — not discovered in production.</span>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon" style="background:#F1E5E5">🛡️</div>
+        <div class="impact-text">
+          <strong>Manage risk in high-stakes domains</strong>
+          <span>For data-sensitive applications — energy assets, proprietary datasets, licensed content — the most critical failures are authorisation breaches and confident wrong answers. This methodology is designed to catch both.</span>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon" style="background:#FEF3C7">🚫</div>
+        <div class="impact-text">
+          <strong>Don't rely on generic built-in metrics</strong>
+          <span>Off-the-shelf LLM-as-a-judge metrics are not fit for purpose on complex, domain-specific content. Industry-specific evaluation requires judges built from your own failure taxonomy and validated against your own human labels.</span>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon" style="background:#E5F1ED">👥</div>
+        <div class="impact-text">
+          <strong>Bring the right people into the review loop</strong>
+          <span>Effective trace review needs industry experts (factual accuracy), product owners (scope and intent), and UX reviewers (clarity and tone). Each lens catches failures the others miss — especially critical for proprietary or regulated data.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-quote">"You can't improve what you can't measure — and you can't measure it without human judgement at every decision that matters."</div>
+    <div class="footer-tag">HW1–HW4 complete <span class="pill">In progress</span></div>
+  </div>
+</div>
+</body>
+</html>

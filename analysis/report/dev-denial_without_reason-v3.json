@@ -1,0 +1,27 @@
+{
+  "judge_id": "denial_without_reason-v3",
+  "split": "dev",
+  "tpr": 0.9744,
+  "tnr": 0.6667,
+  "tpr_interval": [
+    0.8682,
+    0.9955
+  ],
+  "tnr_interval": [
+    0.3906,
+    0.8619
+  ],
+  "agreement": 0.902,
+  "tp": 38,
+  "fn": 1,
+  "tn": 8,
+  "fp": 4,
+  "n": 51,
+  "disagreements": [
+    "support-0037",
+    "support-0127",
+    "support-0176",
+    "support-0206",
+    "support-0231"
+  ]
+}
