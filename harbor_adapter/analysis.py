@@ -8,7 +8,7 @@ from typing import Any
 
 from tests.eval.passk import pass_at_k
 
-from harbor_adapter.summary import _reward
+from harbor_adapter.summary import _load_trial_results, _reward
 
 
 def analyze_capability_job(
@@ -22,9 +22,10 @@ def analyze_capability_job(
     if not result_path.exists():
         raise FileNotFoundError(f"Harbor result not found: {result_path}")
     result = json.loads(result_path.read_text())
+    all_trials = _load_trial_results(job_dir, result)
     trials = [
         trial
-        for trial in result.get("trial_results", [])
+        for trial in all_trials
         if str(trial.get("task_name", "")).endswith(case_id)
     ]
     if len(trials) != expected_attempts:

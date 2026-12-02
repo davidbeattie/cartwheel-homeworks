@@ -16,7 +16,7 @@ def run(case_path: Path, output_path: Path, model: str) -> dict[str, Any]:
     case = json.loads(case_path.read_text())
     state_root = Path("/app/data")
     with fresh_world(state_root):
-        transcript = run_case(case, model=model)
+        transcript = run_case(case, model=model, max_turns=25)
 
     evidence = {
         "case_id": case["id"],
