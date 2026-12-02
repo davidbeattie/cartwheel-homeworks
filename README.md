@@ -122,3 +122,4 @@ The Module 1 implementation tasks are marked `### YOUR CODE HERE (HW1)` or `### 
 
 > [!IMPORTANT]
 > The Module 1 handouts are in `homework/module-1/`. The [homework index](homework/README.md) lists all released assignments. A [video walkthrough](https://youtu.be/qO98jDayTHo?si=gLN5FZ3FDiAIs_gG) of how to attempt Homework 1 is also available.
+
