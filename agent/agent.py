@@ -146,19 +146,27 @@ def resolve_model(name: str | None) -> Any:
     if name.startswith("gpt-"):
         return name
 
-    # Accept both "gemma4:31b" and "ollama/gemma4:31b" for Ollama cloud
-    ollama_name = name.removeprefix("ollama/")
-    if ollama_name in OLLAMA_CLOUD_MODELS:
+    # "ollama/" prefix always routes to Ollama cloud, regardless of model name.
+    # This lets CI use  CARTWHEEL_MODEL=ollama/llama3.1:8b  while local runs
+    # keep  CARTWHEEL_MODEL=llama3.1:8b  and hit the local server instead.
+    if name.startswith("ollama/"):
+        cloud_name = name.removeprefix("ollama/")
         return LitellmModel(
-            model=f"openai/{ollama_name}",
+            model=f"openai/{cloud_name}",
+            base_url=OLLAMA_CLOUD_BASE_URL,
+            api_key=os.environ.get("OLLAMA_API_KEY", ""),
+        )
+
+    # Models explicitly listed as cloud (no prefix required, e.g. gemma4:31b)
+    if name in OLLAMA_CLOUD_MODELS:
+        return LitellmModel(
+            model=f"openai/{name}",
             base_url=OLLAMA_CLOUD_BASE_URL,
             api_key=os.environ.get("OLLAMA_API_KEY", ""),
         )
 
     # Local Ollama — use host.docker.internal inside Docker, localhost elsewhere
-    local_name = ollama_name if ollama_name in OLLAMA_LOCAL_MODELS else (
-        name if name in OLLAMA_LOCAL_MODELS else None
-    )
+    local_name = name if name in OLLAMA_LOCAL_MODELS else None
     if local_name is not None:
         import os as _os
         host = "host.docker.internal" if _os.path.exists("/.dockerenv") else "localhost"
