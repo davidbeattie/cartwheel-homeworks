@@ -1,0 +1,16 @@
+{
+  "regression_run": {
+    "url": "https://github.com/davidbeattie/cartwheel-homeworks/actions/runs/46929370689",
+    "pr": "https://github.com/davidbeattie/cartwheel-homeworks/pull/1",
+    "case_id": "e-001",
+    "result": "failure",
+    "explanation": "Added a prompt instruction telling the agent never to call get_order. Cases e-001, e-003 and e-004 all check tool_called:get_order; with that instruction present the agent skipped the tool call and all three regression cases blocked CI."
+  },
+  "revert_run": {
+    "url": "https://github.com/davidbeattie/cartwheel-homeworks/actions/runs/47142796049",
+    "pr": "https://github.com/davidbeattie/cartwheel-homeworks/pull/2",
+    "case_id": "e-001",
+    "result": "success",
+    "explanation": "Reverted the bad prompt instruction. All three regression cases passed 5/5 and the CI gate cleared."
+  }
+}
