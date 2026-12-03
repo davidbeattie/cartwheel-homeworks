@@ -30,6 +30,27 @@ def _reward(trial: dict[str, Any]) -> float | None:
     return None
 
 
+def _load_trial_results(job_dir: Path, result: dict[str, Any]) -> list[dict[str, Any]]:
+    """Load trial results from the job.
+
+    Harbor 0.23+ stores results in per-trial subdirectories rather than
+    aggregating them in the top-level result.json. Fall back to reading
+    individual result.json files when trial_results is absent.
+    """
+    aggregated = result.get("trial_results")
+    if aggregated:
+        return aggregated
+    # Per-trial directories are named <case-id>__<hash>
+    trial_results: list[dict[str, Any]] = []
+    for entry in sorted(job_dir.iterdir()):
+        if not entry.is_dir() or "__" not in entry.name:
+            continue
+        rf = entry / "result.json"
+        if rf.exists():
+            trial_results.append(json.loads(rf.read_text()))
+    return trial_results
+
+
 def summarize_job(
     job_dir: Path,
     *,
@@ -47,9 +68,10 @@ def summarize_job(
     if not result_path.exists():
         raise FileNotFoundError(f"Harbor result not found: {result_path}")
     result = json.loads(result_path.read_text())
+    trial_list = _load_trial_results(job_dir, result)
     trials: dict[str, list[dict[str, Any]]] = defaultdict(list)
     unknown: list[str] = []
-    for trial in result.get("trial_results", []):
+    for trial in trial_list:
         case_id = _case_id(str(trial.get("task_name", "")), set(by_id))
         if case_id is None:
             unknown.append(str(trial.get("task_name", "")))

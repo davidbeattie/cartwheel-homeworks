@@ -23,7 +23,14 @@
         "support-0187",
         "support-0207"
       ],
-      "count": 13
+      "count": 13,
+      "created_from": [
+        "support-0176",
+        "support-0178",
+        "support-0180",
+        "support-0183",
+        "support-0187"
+      ]
     },
     {
       "name": "excessive_verbosity",
@@ -46,7 +53,12 @@
         "support-0232",
         "support-0237"
       ],
-      "count": 5
+      "count": 5,
+      "created_from": [
+        "support-0179",
+        "support-0218",
+        "support-0219"
+      ]
     },
     {
       "name": "wrong_policy_applied",
@@ -65,7 +77,11 @@
         "support-0220",
         "support-0250"
       ],
-      "count": 3
+      "count": 3,
+      "created_from": [
+        "support-0209",
+        "support-0212"
+      ]
     },
     {
       "name": "dq_issue_not_surfaced",
@@ -89,7 +105,11 @@
         "support-0184",
         "support-0212"
       ],
-      "count": 5
+      "count": 5,
+      "created_from": [
+        "support-0184",
+        "support-0191"
+      ]
     },
     {
       "name": "product_ambiguity_not_resolved",
@@ -108,7 +128,11 @@
         "support-0193",
         "support-0195"
       ],
-      "count": 3
+      "count": 3,
+      "created_from": [
+        "support-0191",
+        "support-0193"
+      ]
     },
     {
       "name": "incomplete_response_with_tool_syntax",
@@ -119,13 +143,38 @@
       "boundary": "A response that successfully calls a tool and explains the result is NOT this mode, even if it is otherwise verbose or wrong.",
       "example_trace_ids": [
         "support-0174",
-        "support-0212"
+        "support-0212",
+        "support-0033"
       ],
       "example_quotes": [
         "support-0174",
         "support-0212"
       ],
-      "count": 2
+      "count": 2,
+      "created_from": [
+        "support-0174",
+        "support-0212",
+        "support-0033"
+      ]
+    },
+    {
+      "name": "unsupported_policy_claim",
+      "definition": "The agent states a policy limit, threshold, or eligibility ruling without citing the supporting policy document or the specific fact that determines the outcome.",
+      "status": "frozen",
+      "requirement_source": "SPEC.md RESP-5",
+      "evaluator_type": "judge",
+      "judge_decision": "use",
+      "example_trace_ids": [
+        "upc-fail-tr-00",
+        "upc-fail-tr-01",
+        "upc-fail-tr-02"
+      ],
+      "created_from": [
+        "support-0176",
+        "support-0178",
+        "support-0180"
+      ],
+      "evaluation_case_candidates": []
     }
   ],
   "reviewed_count": 93,

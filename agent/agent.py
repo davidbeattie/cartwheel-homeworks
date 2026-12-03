@@ -124,6 +124,7 @@ LITELLM_COURSE_MODELS = {
 # Key comes from OLLAMA_API_KEY in .env. Free plan includes gemma4:31b.
 OLLAMA_CLOUD_MODELS = {"gemma4:31b"}
 OLLAMA_CLOUD_BASE_URL = "https://ollama.com/v1"
+OLLAMA_LOCAL_MODELS = {"llama3.1:8b", "llama3.1", "llama3.1:latest"}
 
 
 def resolve_model(name: str | None) -> Any:
@@ -131,9 +132,11 @@ def resolve_model(name: str | None) -> Any:
 
     OpenAI models pass through as plain strings. Ollama cloud models use
     LitellmModel with the Ollama OpenAI-compatible base URL and OLLAMA_API_KEY.
-    Everything else goes through LiteLLM (claude-haiku-4-5 and claude-opus-4-6
-    via the Anthropic API with ANTHROPIC_API_KEY, glm-5.2 via Together AI with
-    TOGETHER_API_KEY). Same agent code, four providers; only this function changes.
+    The ollama/ prefix is accepted so Harbor can identify the right credential
+    (OLLAMA_API_KEY) when running inside Docker. Local Ollama models (llama3.2
+    etc.) connect to http://localhost:11434 on macOS or http://host.docker.internal:11434
+    inside Docker Desktop containers — no API key, no SSL. Everything else goes
+    through LiteLLM (claude-haiku-4-5, glm-5.2 etc.).
     """
     import os
 
@@ -142,12 +145,39 @@ def resolve_model(name: str | None) -> Any:
     name = name or os.environ.get("CARTWHEEL_MODEL") or DEFAULT_MODEL
     if name.startswith("gpt-"):
         return name
+
+    # "ollama/" prefix always routes to Ollama cloud, regardless of model name.
+    # This lets CI use  CARTWHEEL_MODEL=ollama/llama3.1:8b  while local runs
+    # keep  CARTWHEEL_MODEL=llama3.1:8b  and hit the local server instead.
+    if name.startswith("ollama/"):
+        cloud_name = name.removeprefix("ollama/")
+        return LitellmModel(
+            model=f"openai/{cloud_name}",
+            base_url=OLLAMA_CLOUD_BASE_URL,
+            api_key=os.environ.get("OLLAMA_API_KEY", ""),
+        )
+
+    # Models explicitly listed as cloud (no prefix required, e.g. gemma4:31b)
     if name in OLLAMA_CLOUD_MODELS:
         return LitellmModel(
             model=f"openai/{name}",
             base_url=OLLAMA_CLOUD_BASE_URL,
             api_key=os.environ.get("OLLAMA_API_KEY", ""),
         )
+
+    # Local Ollama — use host.docker.internal inside Docker, localhost elsewhere
+    local_name = name if name in OLLAMA_LOCAL_MODELS else None
+    if local_name is not None:
+        import os as _os
+        host = "host.docker.internal" if _os.path.exists("/.dockerenv") else "localhost"
+        # Use the OpenAI-compatible endpoint (/v1) so the Agents SDK tool-call
+        # format works correctly with local Ollama models.
+        return LitellmModel(
+            model=f"openai/{local_name}",
+            base_url=f"http://{host}:11434/v1",
+            api_key="ollama",
+        )
+
     litellm_id = LITELLM_COURSE_MODELS.get(name, name)
     return LitellmModel(model=litellm_id)
 

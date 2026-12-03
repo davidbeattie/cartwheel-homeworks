@@ -1,0 +1,117 @@
+{
+  "case_id": "e-007",
+  "model": "llama3.1:8b",
+  "trial_order": "result.json trial_results order",
+  "trials": [
+    {
+      "trial_name": "e-007__4uwEAZh",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__8Rr2MWH",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__BLBmFqh",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__KtbBkmn",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__PXZEypz",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__QF3pcZp",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__UzTVTZF",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__VaLA7ou",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__WPS7eCG",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__XYsiKHZ",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__dmbNwTg",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__eGSHsvg",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__f7PkTxH",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__hpwBqSk",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-007__qMRUyci",
+      "passed": 0
+    }
+  ],
+  "rewards": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "n": 15,
+  "successes": 0,
+  "comparisons": [
+    {
+      "n": 5,
+      "successes": 0,
+      "pass_at_k": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0
+      }
+    },
+    {
+      "n": 10,
+      "successes": 0,
+      "pass_at_k": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0
+      }
+    },
+    {
+      "n": 15,
+      "successes": 0,
+      "pass_at_k": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "15": 0.0
+      }
+    }
+  ]
+}
