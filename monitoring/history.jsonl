@@ -1,0 +1,2 @@
+{"period": "before", "judge_id": "denial_without_reason-v4", "model": "gemma4:31b", "n_langfuse_traces": 279, "n_conversations": 50, "n_random": 10, "n_risk": 6, "raw": 0.2, "corrected": 0.1543, "ci_low": 0.0, "ci_high": 0.4571, "failure_sensitivity": 1.0, "pass_specificity": 0.9459}
+{"period": "after", "judge_id": "denial_without_reason-v4", "model": "gemma4:31b", "n_langfuse_traces": 50, "n_conversations": 50, "n_random": 10, "n_risk": 6, "raw": 0.3, "corrected": 0.26, "ci_low": 0.0, "ci_high": 0.5867, "failure_sensitivity": 1.0, "pass_specificity": 0.9459}

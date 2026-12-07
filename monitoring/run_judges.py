@@ -19,7 +19,16 @@ from pathlib import Path
 from typing import Any
 
 from analysis.helpers.tools import _load_judge, _test_labels_and_preds
-from agent.agent import LITELLM_COURSE_MODELS
+from agent.agent import LITELLM_COURSE_MODELS as _AGENT_MODELS
+
+# Extend with Ollama cloud models. gemma4:31b is served via
+# https://ollama.com/v1 (OpenAI-compatible). The base URL is set by
+# the OLLAMA_API_BASE env var, which monitoring/run.py exports before
+# calling judge_sample.
+LITELLM_COURSE_MODELS: dict[str, str] = {
+    **_AGENT_MODELS,
+    "gemma4:31b": "openai/gemma4:31b",
+}
 
 
 def _decode_judge_rows(
