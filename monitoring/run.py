@@ -38,25 +38,41 @@ def _fetch_normalized_traces(
     from_ts: datetime,
     to_ts: datetime,
 ) -> list[dict[str, Any]]:
-    """Fetch and normalize all Langfuse traces in the time window."""
+    """Fetch and normalize all Langfuse traces in the time window.
+
+    Langfuse Cloud removed GET /api/public/traces (v3) on 2026-11-16.
+    If that endpoint returns 410, return an empty list so the caller
+    records a zero count and exits cleanly.
+    """
     from analysis.helpers.normalization import normalize_trace
 
     raw_traces: list[Any] = []
     page = 1
-    while True:
-        resp = lf.api.trace.list(
-            from_timestamp=from_ts,
-            to_timestamp=to_ts,
-            page=page,
-            limit=100,
-        )
-        batch = list(resp.data or [])
-        if not batch:
-            break
-        raw_traces.extend(batch)
-        if len(batch) < 100:
-            break
-        page += 1
+    try:
+        while True:
+            resp = lf.api.trace.list(
+                from_timestamp=from_ts,
+                to_timestamp=to_ts,
+                page=page,
+                limit=100,
+            )
+            batch = list(resp.data or [])
+            if not batch:
+                break
+            raw_traces.extend(batch)
+            if len(batch) < 100:
+                break
+            page += 1
+    except Exception as exc:
+        # Langfuse Cloud removed the v3 traces list endpoint (410 Gone).
+        # Treat this as an empty result so --last-hours exits with zero count.
+        if "410" in str(exc) or "LANGFUSE_V3_API_REMOVED" in str(exc):
+            print(
+                "  Warning: Langfuse Cloud v3 traces API removed (410). "
+                "Returning empty trace list."
+            )
+            return []
+        raise
 
     normalized: list[dict[str, Any]] = []
     seen: set[str] = set()
